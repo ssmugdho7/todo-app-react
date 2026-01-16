@@ -23,7 +23,7 @@ export default function Todo( {todo, onChangeTodo, onDeleteTodo} ){
                 id : todo.id, title : todo.title, done : e.target.checked
             })}/>
 
-             {todoContent}
+             {todoContent} 
              <button onClick={ ()=> onDeleteTodo(todo.id)}>Delete</button>
         
         </>

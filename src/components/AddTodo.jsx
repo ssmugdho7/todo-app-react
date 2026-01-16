@@ -1,8 +1,13 @@
-export default function AddTodo(){
+import { useState } from "react"
+
+export default function AddTodo({onAddTodo}){
+
+    const [title, setTitle] =  useState("")
+
     return (
         <>
-             <input type="text" placeholder="Add Task"/>
-             <button> Add Todo </button>
+             <input type="text" value={title} onChange={ (e) => setTitle(e.target.value)} placeholder="Add Task"/>
+             <button onClick={ ()=> { onAddTodo(title) ;  setTitle("") ; } } > Add Todo </button>
         </>
     )
 }
